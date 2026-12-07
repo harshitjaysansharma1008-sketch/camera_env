@@ -1,0 +1,21 @@
+$server = "https://172.23.1.33/facelogin"
+
+$headers = @{
+    "X-API-Key" = "replace-with-a-long-random-company-key"
+}
+
+$body = @{
+    login_id = "TEST_FACE_008"
+} | ConvertTo-Json
+
+$r = Invoke-RestMethod `
+    -Method Post `
+    -Uri "$server/api/session/register" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+
+$url = $server + $r.url
+
+Write-Host $url
+Start-Process $url

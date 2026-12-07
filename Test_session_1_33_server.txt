@@ -1,0 +1,39 @@
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$body = @{
+    login_id = "TEST_FACE_001"
+    company_code = "FIVT"
+} | ConvertTo-Json
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.1.33/facelogin/api/session/login" `
+    -Headers $headers -ContentType "application/json" -Body $body
+
+$r
+
+Start-Process ("https://172.23.1.33" + $r.url)
+
+
+
+
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$body = @{
+    login_id = "TEST_FACE_032"
+    company_code = "FIAT"
+} | ConvertTo-Json
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.1.33/facelogin/api/session/register" `
+    -Headers $headers -ContentType "application/json" -Body $body
+
+$r
+
+Start-Process ("https://172.23.1.33" + $r.url)
+
+
+
+Invoke-RestMethod `
+    -Uri "https://172.23.1.33/facelogin/api/session/$($r.session_id)/result" `
+    -Headers $headers

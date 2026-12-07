@@ -1,0 +1,151 @@
+1. Check server health
+
+Invoke-RestMethod -Method Get `
+    -Uri "https://172.23.2.135:8443/facelogin/health" |
+    Format-List *
+
+
+
+
+2. Open Swagger documentation
+
+Start-Process "https://172.23.2.135:8443/facelogin/docs"
+
+
+
+
+3. View admin configuration
+
+$headers = @{ "X-API-Key" = "replace-with-a-different-long-random-admin-key" }
+
+$r = Invoke-RestMethod -Method Get `
+    -Uri "https://172.23.2.135:8443/facelogin/api/admin/config" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+4. View application errors
+
+$headers = @{ "X-API-Key" = "replace-with-a-different-long-random-admin-key" }
+
+$r = Invoke-RestMethod -Method Get `
+    -Uri "https://172.23.2.135:8443/facelogin/api/admin/errors" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+5. Register an employee and open registration page
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$body = @{
+    login_id = "LoginTest1"
+    company_code = "FIAT"
+} | ConvertTo-Json
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.2.135:8443/facelogin/api/session/register" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+
+$r
+
+Start-Process ("https://172.23.2.135:8443" + $r.url)
+
+
+
+
+7. Check session result
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$session_id = "PASTE_SESSION_ID_HERE"
+
+$r = Invoke-RestMethod -Method Get `
+    -Uri "https://172.23.2.135:8443/facelogin/api/session/$session_id/result" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+8. Check face status
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$token = "PASTE_TOKEN_HERE"
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.2.135:8443/facelogin/api/face/$token/status" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+9. Start parallel face verification
+
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$token = "PASTE_TOKEN_HERE"
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.2.135:8443/facelogin/api/login/$token/verify/start" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+10. Check verification progress
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$token = "PASTE_TOKEN_HERE"
+
+$r = Invoke-RestMethod -Method Get `
+    -Uri "https://172.23.2.135:8443/facelogin/api/login/$token/verify/progress" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+11. Retry anti-spoof verification
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$token = "PASTE_TOKEN_HERE"
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.2.135:8443/facelogin/api/login/$token/verify/anti-spoof/retry" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
+
+
+
+
+12. Check blink-burst status
+
+$headers = @{ "X-API-Key" = "replace-with-a-long-random-company-key" }
+
+$token = "PASTE_TOKEN_HERE"
+
+$r = Invoke-RestMethod -Method Post `
+    -Uri "https://172.23.2.135:8443/facelogin/api/login/$token/blink-burst" `
+    -Headers $headers
+
+$r | ConvertTo-Json -Depth 20
